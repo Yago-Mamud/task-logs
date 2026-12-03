@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Logs</title>
+    <link rel="stylesheet" href="style.css">
+	<link rel="stylesheet" href="style-responsive.css">
+	<link rel="icon" href="assets\images\favicon.png" sizes="any">
+</head>
+<body>
+	<header class="gridbox">
+		<h1>Task Logs</h1>
+		<div class="levelBarContainer flexbox">
+			<progress id="levelBar" value="50" max="100"></progress>
+			<p id="level">0</p>
+		</div>
+	</header>
+	<main class="flexbox">
+		<div class="content">
+			<h2>Task Board</h2>
+			<p>Finish tasks to get XP and level up.</p>
+			<div class="flexbox tabSwitch">
+				<p class="changeTab active" data-target="mainTab">> Tasks</p>
+				<p class="changeTab" data-target="histTab">> History</p>
+				<p class="changeTab" data-target="userTab">> User</p>
+			</div>
+		</div>
+		<!-- MAIN TAB -->
+		<div id="mainTab" class="flexbox content switch">
+			<h2>main</h2>
+		</div>
+		<!-- HISTORY TAB -->
+		<div id="histTab" class="flexbox content switch invisible">
+			<h2>Previous</h2>
+		</div>
+		<!-- USER TAB -->
+		<div id="userTab" class="flexbox content switch invisible">
+			<h2>User</h2>
+		</div>
+	</main>
+<script src="scripts.js">
+</script>
+</body>
+</html>
