@@ -23,3 +23,5 @@ buttons.forEach((butt) => {
 		}
 	});
 });
+
+//TASK ADDING HANDLER

@@ -43,12 +43,14 @@
 		--error: #B91C1C;
 		--information: #1D4ED8;
 		/* SIZES */
+		--font-ptt: 1.5rem;
 		--font-sm: 2rem;
 		--font-base: 2.5rem;
 		--font-md: 3rem;
 		--font-lg: 5.33rem;
 		--padding: clamp(1rem, 0.95vi + 0.63rem, 2rem);
 		--gap: clamp(0.8rem, 0.67vi + 0.54rem, 1.5rem);
+		--gap-large: clamp(1.25rem, 1.35vi + 0.72rem, 2.67rem);
 	}
 /* GENERAL */
 	* {
@@ -79,7 +81,7 @@
 		display: flex;
 		justify-content: center;
 		align-items: center;
-		height: 4rem;
+		min-height: 4rem;
 		width: 100%;
 	}
 	button:hover {
@@ -164,6 +166,9 @@
 		padding: var(--padding); 
 	}
 /* MAIN TAB */
+	#mainTab {
+		gap: var(--gap-large);
+	}
 	#taskAdder {
 		display: flex;
 		flex-direction: column;
@@ -189,6 +194,33 @@
 		border: 2px solid var(--border1);
 		border-radius: 8px;
 		padding: 0.5rem;
+	}
+	/* task cards */
+	.taskCard {
+		position: relative;
+		display: flex;
+		flex-direction: row;
+		padding: 1rem 2rem;
+		justify-content: space-between;
+	}
+	.taskCard::before {
+		content: "";
+		position: absolute;
+		left: 0;
+		bottom: 0;
+		height: 100%;
+		width: 1rem;
+		background-color: red;
+		border-radius: 9999px;
+	}
+	.taskCard h3 {
+		font-size: var(--font-sm);
+	}
+	.taskCard p {
+		font-size: var(--font-ptt);
+	}
+	.taskCard button {
+		max-width: 10vw;
 	}
 /* MUST BE PLACED LAST ON CSS */
 .invisible {
