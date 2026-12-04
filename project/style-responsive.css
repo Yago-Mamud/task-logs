@@ -2,6 +2,10 @@
 	header {
 		height: 6rem;
 	}
+	#taskAdder .flexbox {
+		gap: var(--gap);
+		flex-direction: column;
+	}
 }
 @media (min-width: 1024px) {
 	.content {
