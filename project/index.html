@@ -31,27 +31,18 @@
 			<div id="taskAdder" class="container">
 				<h1>✪ New Task</h1> 
 				<div class="flexbox">
-					<input placeholder="Task Title"></input>
-					<select>
+					<input id="taskTitleInput" placeholder="Task Title"></input>
+					<select id="taskDiffInput">
 						<option value="" selected disabled class="a">Difficulty</option>
-						<option>Easy</option>
-						<option>Medium</option>
-						<option>Hard</option>
-						<option>Very Hard</option>
+						<option value="Easy" data-xp="100">Easy</option>
+						<option value="Medium" data-xp="200">Medium</option>
+						<option value="Hard" data-xp="300">Hard</option>
+						<option value="Very Hard" data-xp="400">Very Hard</option>
 					</select>
 				</div>
-				<button>+ Add</button>
+				<button id="addNewTask">+ Add</button>
 			</div>
-			<template id="taskTemplate">
-				<div class="container taskCard">
-					<div>
-						<h3>Placeholder</h3>
-						<p>Difficulty</p>
-						<p>+ XP</p>
-					</div>
-					<button>✔</button>
-				</div>
-			</template>
+			<section id="taskContainer"></section>
 		</div>
 		<!-- HISTORY TAB -->
 		<div id="histTab" class="flexbox content switch invisible">
@@ -62,6 +53,17 @@
 			<h2>User</h2>
 		</div>
 	</main>
+	<!-- Template for the cards -->
+	<template id="taskTemplate">
+		<div class="container taskCard" data-id="">
+			<div>
+				<h3 class="taskTitle">Placeholder</h3>
+				<p class="taskDiff">Difficulty</p>
+				<p class="taskXP">+ XP</p>
+			</div>
+			<button>✔</button>
+		</div>
+	</template>
 <script src="scripts.js">
 </script>
 </body>
