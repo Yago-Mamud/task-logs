@@ -23,15 +23,17 @@ buttons.forEach((butt) => {
 		}
 	});
 });
-
 //TASK ADDING HANDLER
+//important elements
+const taskContainer = document.getElementById("taskContainer");
+const taskTemplate = document.getElementById("taskTemplate");
+//user input
+const taskTitleInput = document.getElementById("taskTitleInput");
+const taskDiffInput = document.getElementById("taskDiffInput");
 //loads the tasks currently in storage
 const savedData = JSON.parse(localStorage.getItem("saveData") || "[]");
 let  tasks = Array.isArray(savedData) ? savedData : [];
 tasks.forEach((task)=>taskRender(task));
-//user input
-const taskTitleInput = document.getElementById("taskTitleInput");
-const taskDiffInput = document.getElementById("taskDiffInput");
 //handles the object creation
 const addNewTask = document.getElementById("addNewTask");
 addNewTask.addEventListener("click", () => {
@@ -52,12 +54,22 @@ addNewTask.addEventListener("click", () => {
 });
 //handles the rendering
 function taskRender(current) {
-	const taskContainer = document.getElementById("taskContainer");
-	const taskTemplate = document.getElementById("taskTemplate");
+	taskTitleInput.value = "";
+	taskDiffInput.selectedIndex = 0;
 	const clone = taskTemplate.content.cloneNode(true);
 	clone.querySelector(".taskCard").dataset.id = current.id;
+	clone.querySelector(".taskEnder").dataset.buttonID = current.id;
 	clone.querySelector(".taskTitle").textContent = current.title;
 	clone.querySelector(".taskDiff").textContent = current.diff;
 	clone.querySelector(".taskXP").textContent = current.xp;
 	taskContainer.appendChild(clone);
 }
+//TASK DELETING HANDLER
+taskContainer.addEventListener("click", (event)=> {
+	const target = event.target.closest(".taskEnder")
+	if (!target) return;
+	tasks = tasks.filter((task)=> Number(task.id) !== Number(target.dataset.buttonID));
+	localStorage.setItem("saveData", JSON.stringify(tasks));
+	//put the exp handler here
+	event.target.closest(".taskCard").remove();
+});
