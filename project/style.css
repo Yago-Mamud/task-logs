@@ -124,7 +124,7 @@
 		progress {
 			min-height: 3rem;
 		}
-		#level {
+		.level {
 			font-size: var(--font-base);
 		}
 /* MAIN */
@@ -135,6 +135,7 @@
 		height: 100%;
 		flex: 1;
 		gap: 1rem;
+		padding-top: var(--gap);
 	}
 	.tabSwitch {
 		justify-content: center;
@@ -164,6 +165,13 @@
 		width: 100%;
 		background-color: #FFFFFF;
 		padding: var(--padding); 
+	}
+	#quote {
+		font-size: var(--font-base);
+	}
+	.quote {
+		align-items: center;
+		justify-content: center;
 	}
 /* MAIN TAB */
 	#mainTab {
@@ -226,6 +234,26 @@
 	}
 	.taskCard button {
 		max-width: 10vw;
+	}
+/* USER TAB */
+	#userInfo {
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+	}
+	#userInfo progress {
+		width: 90%;
+		height: 4rem;
+	}
+	.octagon {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		height: 10rem;
+		width: 10rem;
+		clip-path: polygon(evenodd, 70.71% 100%, 100% 70.71%, 100% 29.29%, 70.71% 0%, 29.29% 0%, 0% 29.29%, 0% 70.71%, 29.29% 100%);
+		/* this color changes depending on the user's level */
+		background-color: #C3C3C3;
 	}
 /* MUST BE PLACED LAST ON CSS */
 .invisible {

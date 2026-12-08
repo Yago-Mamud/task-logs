@@ -12,22 +12,21 @@
 	<header class="gridbox">
 		<h1>Task Logs</h1>
 		<div class="levelBarContainer flexbox">
-			<progress id="levelBar" value="50" max="100"></progress>
-			<p id="level">0</p>
+			<progress class="levelBar" value="50" max="100"></progress>
+			<p class="level">0</p>
 		</div>
 	</header>
 	<main class="flexbox">
-		<div class="content">
-			<h2>Task Board</h2>
-			<p>Finish tasks to get XP and level up.</p>
+		<div class="content flexbox quote">
+			<h1 id="quote">"Insert the quote here"</h1>
 			<div class="flexbox tabSwitch">
-				<p class="changeTab active" data-target="mainTab">> Tasks</p>
+				<p class="changeTab" data-target="mainTab">> Tasks</p>
 				<p class="changeTab" data-target="histTab">> History</p>
-				<p class="changeTab" data-target="userTab">> User</p>
+				<p class="changeTab active" data-target="userTab">> User</p>
 			</div>
 		</div>
 		<!-- MAIN TAB -->
-		<div id="mainTab" class="flexbox content switch">
+		<div id="mainTab" class="flexbox content switch invisible">
 			<div id="taskAdder" class="container">
 				<h1>✪ New Task</h1> 
 				<div class="flexbox">
@@ -46,11 +45,18 @@
 		</div>
 		<!-- HISTORY TAB -->
 		<div id="histTab" class="flexbox content switch invisible">
-			<h2>Previous</h2>
+			<div class="container">
+			</div>
 		</div>
 		<!-- USER TAB -->
-		<div id="userTab" class="flexbox content switch invisible">
-			<h2>User</h2>
+		<div id="userTab" class="flexbox content switch">
+			<div id="userInfo" class="container flexbox">
+				<div class="octagon">
+					<h1 class="level">0</h1>
+				</div>
+				<progress class="levelBar" value="50" max="100"></progress>
+				<p><span id="currentXP">0</span>/<span id="toLevelUpXP">100</span></p>
+			</div>
 		</div>
 	</main>
 	<!-- Template for the cards -->
