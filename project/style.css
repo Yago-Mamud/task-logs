@@ -167,6 +167,7 @@
 		padding: var(--padding); 
 	}
 	#quote {
+		font-family: 'bold';
 		font-size: var(--font-base);
 	}
 	.quote {
