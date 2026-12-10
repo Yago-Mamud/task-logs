@@ -175,7 +175,7 @@
 		justify-content: center;
 	}
 /* MAIN TAB */
-	#mainTab {
+	#mainTab, #histTab {
 		gap: var(--gap-large);
 	}
 	#taskAdder {
@@ -235,6 +235,9 @@
 	}
 	.taskCard button {
 		max-width: 10vw;
+	}
+	.taskTitle {
+		line-break: anywhere;
 	}
 /* USER TAB */
 	#userInfo {

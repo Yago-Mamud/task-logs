@@ -39,12 +39,43 @@ function taskRender(current) {
 	clone.querySelector(".taskXP").textContent = current.xp;
 	taskContainer.appendChild(clone);
 }
-//TASK DELETING HANDLER
+//TASK COMPLETING HANDLER
 taskContainer.addEventListener("click", (event)=> {
 	const target = event.target.closest(".taskEnder")
 	if (!target) return;
 	tasks = tasks.filter((task)=> Number(task.id) !== Number(target.dataset.buttonID));
 	localStorage.setItem("saveData", JSON.stringify(tasks));
-	//put the exp handler here
 	event.target.closest(".taskCard").remove();
+	//for xp handling
+	const cardParent = event.target.closest(".taskCard");
+	const xpValue = Number(cardParent.querySelector(".taskXP").textContent);
+	taskExperienceHandler(xpValue)
 });
+//XP HANDLER
+const levelDisplay = document.getElementById("level");
+const levelBar = document.getElementById("levelBar");
+//
+const savedXP = JSON.parse(localStorage.getItem("saveXP") || 0);
+const savedMaxXP = JSON.parse(localStorage.getItem("saveMaxXP") || 100);
+const savedLevel = JSON.parse(localStorage.getItem("saveLevel") || 0);
+//
+let currentXP = savedXP;
+let currentLevel = savedLevel;
+levelDisplay.textContent = currentLevel;
+levelBar.value = currentXP;
+levelBar.max = savedMaxXP
+//
+function taskExperienceHandler(xpGained) {
+	console.log(xpGained);
+	currentXP += xpGained;
+	if (currentXP >= levelBar.max ) {
+		currentXP -= levelBar.max
+		levelBar.max += 100;
+		currentLevel += 1;
+	}
+	levelBar.value = currentXP;
+	levelDisplay.textContent = currentLevel;
+	localStorage.setItem("saveXP", JSON.stringify(currentXP));
+	localStorage.setItem("saveMaxXP", JSON.stringify(levelBar.max));
+	localStorage.setItem("saveLevel", JSON.stringify(currentLevel));
+} 

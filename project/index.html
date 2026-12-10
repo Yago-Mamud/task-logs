@@ -12,7 +12,7 @@
 	<header class="gridbox">
 		<h1>Task Logs</h1>
 		<div class="levelBarContainer flexbox">
-			<progress class="levelBar" value="50" max="100"></progress>
+			<progress class="levelBar" value="0" max="100"></progress>
 			<p class="level">0</p>
 		</div>
 	</header>
@@ -21,7 +21,7 @@
 			<h1 id="quote"></h1>
 			<div class="flexbox tabSwitch">
 				<p class="changeTab" data-target="mainTab">> Tasks</p>
-				<p class="changeTab" data-target="histTab">> History</p>
+				<!--<p class="changeTab" data-target="histTab">> History</p>-->
 				<p class="changeTab active" data-target="userTab">> User</p>
 			</div>
 		</div>
@@ -30,7 +30,7 @@
 			<div id="taskAdder" class="container">
 				<h1>✪ New Task</h1> 
 				<div class="flexbox">
-					<input id="taskTitleInput" placeholder="Task Title"></input>
+					<input id="taskTitleInput" placeholder="Task Title" maxlength="32"></input>
 					<select id="taskDiffInput">
 						<option value="" selected disabled class="a">Difficulty</option>
 						<option value="Easy" data-xp="100">Easy</option>
@@ -43,18 +43,22 @@
 			</div>
 			<section id="taskContainer"></section>
 		</div>
-		<!-- HISTORY TAB -->
-		<div id="histTab" class="flexbox content switch invisible">
+		<!-- HISTORY TAB 
+		ive decided to discard this tab for the moment
+		<div id="histTab" class="flexbox content switch">
 			<div class="container">
+				<h1></h1>
 			</div>
+			<section id="taskHistoryContainer"></section>
 		</div>
+		-->
 		<!-- USER TAB -->
 		<div id="userTab" class="flexbox content switch">
 			<div id="userInfo" class="container flexbox">
 				<div class="octagon">
-					<h1 class="level">0</h1>
+					<h1 class="level" id="level">0</h1>
 				</div>
-				<progress class="levelBar" value="50" max="100"></progress>
+				<progress class="levelBar" id="levelBar" value="0" max="100"></progress>
 				<p><span id="currentXP">0</span>/<span id="toLevelUpXP">100</span></p>
 			</div>
 		</div>
@@ -63,9 +67,9 @@
 	<template id="taskTemplate">
 		<div class="container taskCard" data-id="">
 			<div>
-				<h3 class="taskTitle">Placeholder</h3>
+				<h1 class="taskTitle">Placeholder</h1>
 				<p class="taskDiff">Difficulty</p>
-				<p class="taskXP">+ XP</p>
+				<p>+<span class="taskXP"></span> XP</p>
 			</div>
 			<button class="taskEnder" data-buttonID="">✔</button>
 		</div>
