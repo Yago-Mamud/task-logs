@@ -20,13 +20,13 @@
 		<div class="content flexbox quote">
 			<h1 id="quote"></h1>
 			<div class="flexbox tabSwitch">
-				<p class="changeTab" data-target="mainTab">> Tasks</p>
+				<p class="changeTab active" data-target="mainTab">> Tasks</p>
 				<!--<p class="changeTab" data-target="histTab">> History</p>-->
-				<p class="changeTab active" data-target="userTab">> User</p>
+				<p class="changeTab" data-target="userTab">> User</p>
 			</div>
 		</div>
 		<!-- MAIN TAB -->
-		<div id="mainTab" class="flexbox content switch invisible">
+		<div id="mainTab" class="flexbox content switch">
 			<div id="taskAdder" class="container">
 				<h1>✪ New Task</h1> 
 				<div class="flexbox">
@@ -53,13 +53,13 @@
 		</div>
 		-->
 		<!-- USER TAB -->
-		<div id="userTab" class="flexbox content switch">
+		<div id="userTab" class="flexbox content switch invisible">
 			<div id="userInfo" class="container flexbox">
 				<div class="octagon">
-					<h1 class="level" id="level">0</h1>
+					<h1 class="level">0</h1>
 				</div>
-				<progress class="levelBar" id="levelBar" value="0" max="100"></progress>
-				<p><span id="currentXP">0</span>/<span id="toLevelUpXP">100</span></p>
+				<progress class="levelBar" value="0" max="100"></progress>
+				<p><span id="preciseXPDisplay">0</span>/<span id="preciseLevelUpXP">100</span></p>
 			</div>
 		</div>
 	</main>

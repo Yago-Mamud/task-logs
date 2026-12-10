@@ -52,30 +52,48 @@ taskContainer.addEventListener("click", (event)=> {
 	taskExperienceHandler(xpValue)
 });
 //XP HANDLER
-const levelDisplay = document.getElementById("level");
-const levelBar = document.getElementById("levelBar");
-//
+//current user experience
 const savedXP = JSON.parse(localStorage.getItem("saveXP") || 0);
-const savedMaxXP = JSON.parse(localStorage.getItem("saveMaxXP") || 100);
-const savedLevel = JSON.parse(localStorage.getItem("saveLevel") || 0);
-//
 let currentXP = savedXP;
+//experience required for the next level
+const savedMaxXP = JSON.parse(localStorage.getItem("saveMaxXP") || 100);
+let maxXP = savedMaxXP
+//saved level
+const savedLevel = JSON.parse(localStorage.getItem("saveLevel") || 0);
 let currentLevel = savedLevel;
-levelDisplay.textContent = currentLevel;
-levelBar.value = currentXP;
-levelBar.max = savedMaxXP
-//
+//handles the leveling system
 function taskExperienceHandler(xpGained) {
 	console.log(xpGained);
 	currentXP += xpGained;
-	if (currentXP >= levelBar.max ) {
-		currentXP -= levelBar.max
-		levelBar.max += 100;
-		currentLevel += 1;
-	}
-	levelBar.value = currentXP;
-	levelDisplay.textContent = currentLevel;
+	levelUpHandler();
+	userDisplayHandler();
 	localStorage.setItem("saveXP", JSON.stringify(currentXP));
-	localStorage.setItem("saveMaxXP", JSON.stringify(levelBar.max));
+	localStorage.setItem("saveMaxXP", JSON.stringify(maxXP));
 	localStorage.setItem("saveLevel", JSON.stringify(currentLevel));
 } 
+function levelUpHandler() {
+	if (currentXP >= maxXP ) {
+		currentXP -= maxXP
+		maxXP += 100;
+		currentLevel += 1;
+		levelUpHandler();
+	}
+}
+//Display handler
+//xp displays in the user tab
+const levelDisplay = document.querySelectorAll(".level");
+const levelBar = document.querySelectorAll(".levelBar");
+const preciseXPDisplay = document.getElementById("preciseXPDisplay");
+const preciseLevelUpXP = document.getElementById("preciseLevelUpXP");
+function userDisplayHandler() {
+	levelDisplay.forEach((currentl)=> {
+		currentl.textContent = currentLevel
+	});
+	levelBar.forEach((currentb)=> {
+		currentb.value = currentXP;
+		currentb.max = maxXP
+	});
+	preciseXPDisplay.textContent = currentXP
+	preciseLevelUpXP.textContent = maxXP
+}
+userDisplayHandler();
