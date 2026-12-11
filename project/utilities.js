@@ -55,3 +55,18 @@ const possibleQuotes = [
 const now = new Date();
 const daysSinceEpoch = Math.floor(now.getTime()/1000/60/60/24)
 quote.innerText = possibleQuotes[daysSinceEpoch%possibleQuotes.length];
+
+//DARK MODE
+const darkModeButton = document.getElementById("darkModeButton");
+const savedDarkMode = JSON.parse(localStorage.getItem("darkModeState") || false);
+let isDarkModeActive = savedDarkMode;
+const root = document.documentElement;
+darkModeButton.addEventListener("click", ()=> {
+	isDarkModeActive = !isDarkModeActive;
+	themeHandler();
+});
+function themeHandler() {
+	root.dataset.theme = isDarkModeActive ? "dark" : "light"
+	localStorage.setItem("darkModeState", JSON.stringify(isDarkModeActive));
+}
+themeHandler();

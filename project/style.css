@@ -31,7 +31,7 @@
 		--border3: #334155;
 		--border4: #C3C3C3;
 		--shadow1: #3A3A3A;
-		--green: #27AE60;
+		--green1: #27AE60;
 		--green2: #239654;
 		--red1: #be0f0f; 
 		--red2: #e45f5f;
@@ -45,6 +45,7 @@
 		--warning: #B45309;
 		--error: #B91C1C;
 		--information: #1D4ED8;
+		--active: #FFFFFF;
 		/* SIZES */
 		--font-ptt: 1.5rem;
 		--font-sm: 2rem;
@@ -55,12 +56,30 @@
 		--gap: clamp(0.8rem, 0.67vi + 0.54rem, 1.5rem);
 		--gap-large: clamp(1.25rem, 1.35vi + 0.72rem, 2.67rem);
 	}
+	:root[data-theme="dark"] {
+		--background1: #0F0F0F;
+		--background2: #181818;
+		--background3: #212121;
+		--mainGradient: linear-gradient(to top right, #212121, #181818, #212121 );
+		--gray1: #272727;
+		--gray2: #3F3F3F;
+		--gray3: #717171;
+		--border1: #303030;
+		--border2: #3A3A3A;
+		--border3: #484848;
+		--border4: #525252;
+		--shadow1: #050505;
+		--text1: #F1F1F1;
+		--text2: #AAAAAA;
+		--text3: #FFFFFF;
+		--active: #87f072;
+	}
 /* GENERAL */
 	* {
 		padding: 0;
 		margin: 0;
 		box-sizing: border-box;
-		color: var(--text1);
+		color: #000000;
 		font-family:'main';
 	}
 	body {
@@ -68,6 +87,9 @@
 		height: 100vh;
 		display: flex;
 		flex-direction: column;
+	}
+	h1, p, span, button {
+		color: var(--text1);
 	}
 /* BOXES */
 	.flexbox {
@@ -128,6 +150,7 @@
 			min-height: 3rem;
 		}
 		.level {
+			color: var(--text1);
 			font-size: var(--font-base);
 		}
 /* MAIN */
@@ -197,7 +220,7 @@
 		width: 100%;
 		height: 3.5rem;
 		padding: 0.5rem;
-		
+		color: #000000;
 	}
 	select:hover {
 		cursor: pointer;
@@ -206,6 +229,7 @@
 		border: 2px solid var(--border1);
 		border-radius: 8px;
 		padding: 0.5rem;
+		color: #000000;
 	}
 	section {
 		display: flex;
@@ -231,13 +255,13 @@
 		border-radius: 9999px;
 	}
 	.taskCard[data-diff="Easy"]::before {
-		background-color: #83d355;
+		background-color: var(--green);
 	}
 	.taskCard[data-diff="Medium"]::before {
 		background-color: #e8eb58;
 	}
 	.taskCard[data-diff="Hard"]::before {
-		background-color: #FF0000;
+		background-color: var(--red1);
 	}
 	.taskCard[data-diff="Hardest"]::before {
 		background-color: #8202a1;
@@ -272,7 +296,7 @@
 		width: 10rem;
 		clip-path: polygon(evenodd, 70.71% 100%, 100% 70.71%, 100% 29.29%, 70.71% 0%, 29.29% 0%, 0% 29.29%, 0% 70.71%, 29.29% 100%);
 		/* this color changes depending on the user's level */
-		background-color: #C3C3C3;
+		background-color: var(--border4);
 	}
 /* SETTINGS TAB */
 	#settContainer {
@@ -322,7 +346,7 @@
 	justify-items: center;
 }
 .active {
-	color: #FFFFFF !important;
+	color: var(--active) !important;
 	-webkit-text-stroke: 4px var(--darkBg1);
 	paint-order: stroke fill;
 }

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-br" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -20,13 +20,13 @@
 		<div class="content flexbox quote">
 			<h1 id="quote"></h1>
 			<div class="flexbox tabSwitch">
-				<p class="changeTab" data-target="mainTab">> Tasks</p>
+				<p class="changeTab active" data-target="mainTab">> Tasks</p>
 				<p class="changeTab" data-target="userTab">> User</p>
-				<p class="changeTab active" data-target="settTab">> Settings</p>
+				<p class="changeTab" data-target="settTab">> Settings</p>
 			</div>
 		</div>
 		<!-- MAIN TAB -->
-		<div id="mainTab" class="flexbox content switch invisible">
+		<div id="mainTab" class="flexbox content switch">
 			<div id="taskAdder" class="container">
 				<h1>✪ New Task</h1> 
 				<div class="flexbox">
@@ -54,15 +54,18 @@
 			</div>
 		</div>
 		<!-- SETTINGS TAB -->
-		<div id="settTab" class="flexbox content switch">
+		<div id="settTab" class="flexbox content switch invisible">
 			<div id="settContainer" class="container flexbox">
 				<h1>⚙ Settings</h1>
 				<section>
-				<button>Dark Mode</button>
+				<button id="darkModeButton">Dark Mode</button>
+				<!--
+				Removed temporarily
 				<select>
 					<option value=""  data-lang="" selected>English</option>
 					<option value=""  data-lang="">W.I.P</option>
 				</select>
+				-->
 				<button id="deleteData">DELETE DATA</button>
 				</section>
 			</div>
