@@ -36,6 +36,7 @@ function taskRender(current) {
 	clone.querySelector(".taskEnder").dataset.buttonID = current.id;
 	clone.querySelector(".taskTitle").textContent = current.title;
 	clone.querySelector(".taskDiff").textContent = current.diff;
+	clone.querySelector(".taskCard").dataset.diff = current.diff;
 	clone.querySelector(".taskXP").textContent = current.xp;
 	taskContainer.appendChild(clone);
 }
@@ -45,11 +46,12 @@ taskContainer.addEventListener("click", (event)=> {
 	if (!target) return;
 	tasks = tasks.filter((task)=> Number(task.id) !== Number(target.dataset.buttonID));
 	localStorage.setItem("saveData", JSON.stringify(tasks));
-	event.target.closest(".taskCard").remove();
 	//for xp handling
 	const cardParent = event.target.closest(".taskCard");
 	const xpValue = Number(cardParent.querySelector(".taskXP").textContent);
 	taskExperienceHandler(xpValue)
+	//removal
+	event.target.closest(".taskCard").remove();
 });
 //XP HANDLER
 //current user experience
@@ -74,10 +76,17 @@ function taskExperienceHandler(xpGained) {
 function levelUpHandler() {
 	if (currentXP >= maxXP ) {
 		currentXP -= maxXP
-		maxXP += 100;
+		maxXP += calculateMaxXP(currentLevel);
 		currentLevel += 1;
 		levelUpHandler();
 	}
+}
+function calculateMaxXP(level) {
+	//user xp at level 1
+	const baseXP = 100;
+	//1.25 so leveling becomes harder at higher levels
+	const multiplier = 1.25;
+	return Math.round(baseXP*(multiplier**level));
 }
 //Display handler
 //xp displays in the user tab

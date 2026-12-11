@@ -224,8 +224,20 @@
 		bottom: 0;
 		height: 100%;
 		width: 1rem;
-		background-color: red;
+		background-color: #C3C3C3;
 		border-radius: 9999px;
+	}
+	.taskCard[data-diff="Easy"]::before {
+		background-color: #83d355;
+	}
+	.taskCard[data-diff="Medium"]::before {
+		background-color: #e8eb58;
+	}
+	.taskCard[data-diff="Hard"]::before {
+		background-color: #FF0000;
+	}
+	.taskCard[data-diff="Hardest"]::before {
+		background-color: #8202a1;
 	}
 	.taskCard h3 {
 		font-size: var(--font-sm);
@@ -268,7 +280,4 @@
 	color: #FFFFFF !important;
 	-webkit-text-stroke: 4px #111827;
 	paint-order: stroke fill;
-}
-.a {
-	color: red;
 }
