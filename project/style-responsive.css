@@ -6,6 +6,13 @@
 		gap: var(--gap);
 		flex-direction: column;
 	}
+	form {
+		width: 100%;
+		gap: 10vh;
+	}
+	form button {
+		font-size: 4rem;
+	}
 }
 @media (min-width: 1024px) {
 	.content {

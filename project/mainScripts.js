@@ -106,3 +106,22 @@ function userDisplayHandler() {
 	preciseLevelUpXP.textContent = maxXP
 }
 userDisplayHandler();
+//DELETE DATA HANDLER
+const deleteData = document.getElementById("deleteData");
+const deleteDialog = document.getElementById("deleteDialog");
+deleteData.addEventListener("click",()=>{
+	deleteDialog.showModal();
+});
+deleteDialog.addEventListener("close",()=> {
+	if (deleteDialog.returnValue === "delete") {
+		console.log("deleted");
+		localStorage.removeItem("saveXP");
+		localStorage.removeItem("saveMaxXP");
+		localStorage.removeItem("saveLevel");
+		localStorage.removeItem("saveData");
+		window.location.reload();
+	} else {
+		console.log("kept");
+		return false;
+	}
+});
