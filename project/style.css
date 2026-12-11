@@ -324,6 +324,7 @@
 			flex-direction: column;
 			gap: var(--gap);
 			border: none;
+			background-color: var(--background1);
 		}
 		dialog[open] {
 			display: flex;
