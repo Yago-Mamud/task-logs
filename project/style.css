@@ -255,7 +255,7 @@
 		border-radius: 9999px;
 	}
 	.taskCard[data-diff="Easy"]::before {
-		background-color: var(--green);
+		background-color: var(--green1);
 	}
 	.taskCard[data-diff="Medium"]::before {
 		background-color: #e8eb58;
