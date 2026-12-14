@@ -20,26 +20,26 @@
 		<div class="content flexbox quote">
 			<h1 id="quote"></h1>
 			<div class="flexbox tabSwitch">
-				<p class="changeTab active" data-target="mainTab">> Tasks</p>
-				<p class="changeTab" data-target="userTab">> User</p>
-				<p class="changeTab" data-target="settTab">> Settings</p>
+				<p data-i18n="tab.tasks" class="changeTab active" data-target="mainTab">> Tasks</p>
+				<p data-i18n="tab.user" class="changeTab" data-target="userTab">> User</p>
+				<p data-i18n="tab.sett" class="changeTab" data-target="settTab">> Settings</p>
 			</div>
 		</div>
 		<!-- MAIN TAB -->
 		<div id="mainTab" class="flexbox content switch">
 			<div id="taskAdder" class="container">
-				<h1>✪ New Task</h1> 
+				<h1 data-i18n="main.newTask">✪ New Task</h1> 
 				<div class="flexbox">
-					<input id="taskTitleInput" placeholder="Task Title" maxlength="32"></input>
+					<input data-i18n-placeholder="diff.placeholder" id="taskTitleInput" placeholder="Task Title" maxlength="32"></input>
 					<select id="taskDiffInput">
-						<option value="" selected disabled>Difficulty</option>
-						<option value="Easy" data-xp="100">Easy</option>
-						<option value="Medium" data-xp="200">Medium</option>
-						<option value="Hard" data-xp="300">Hard</option>
-						<option value="Hardest" data-xp="400">Hardest</option>
+						<option data-i18n="diff.default" value="" selected disabled>Difficulty</option>
+						<option data-i18n="diff.easy" value="Easy" data-xp="100">Easy</option>
+						<option data-i18n="diff.medium" value="Medium" data-xp="200">Medium</option>
+						<option data-i18n="diff.hard" value="Hard" data-xp="300">Hard</option>
+						<option data-i18n="diff.hardest" value="Hardest" data-xp="400">Hardest</option>
 					</select>
 				</div>
-				<button id="addNewTask">+ Add</button>
+				<button data-i18n="main.addButton" id="addNewTask">+ Add</button>
 			</div>
 			<section id="taskContainer"></section>
 		</div>
@@ -58,15 +58,14 @@
 			<div id="settContainer" class="container flexbox">
 				<h1>⚙ Settings</h1>
 				<section>
-				<button id="darkModeButton">Dark Mode</button>
-				<!--
-				Removed temporarily
-				<select>
-					<option value=""  data-lang="" selected>English</option>
-					<option value=""  data-lang="">W.I.P</option>
+				<button data-i18n="sett.darkMode" id="darkModeButton">Dark Mode</button>
+				<select id="changeLanguage">
+					<option value="" data-i18n="languages.selector" selected disabled>Language</option>
+					<option value="en-US"  data-i18n="languages.en-US">English</option>
+					<option value="pt-BR"  data-i18n="languages.pt-BR">Português</option>
+					<option value="es-ES"  data-i18n="languages.es-ES">Español</option>
 				</select>
-				-->
-				<button id="deleteData">DELETE DATA</button>
+				<button data-i18n="sett.deleteData" id="deleteData">DELETE DATA</button>
 				</section>
 			</div>
 		</div>
@@ -85,12 +84,10 @@
 	<!-- Dialogue option for the task deleting button -->
 	<dialog id="deleteDialog">
 		<h1>! WARNING !</h1>
-		<p>By clicking "YES" you accept to have all of your data in this website deleted.</p>
-		<p>This includes your EXPERIENCE, your LEVEL and your TASKS.</p>
-		<p>PROCEED WITH CAUTION</p>
+		<p data-i18n="erase.warning">By clicking "YES" you accept to have all of your data in this website deleted. This includes your EXPERIENCE, your LEVEL and your TASKS. PROCEED WITH CAUTION</p>
 		<form method="dialog">
-			<button value="delete">YES, DELETE MY DATA</button>
-			<button value="keep">NO, KEEP MY DATA</button>
+			<button data-i18n="erase.confirm" value="delete">YES, DELETE MY DATA</button>
+			<button data-i18n="erase.deny" value="keep">NO, KEEP MY DATA</button>
 		</form>
 	</dialog>
 <script src="mainScripts.js"></script>
